@@ -1,0 +1,99 @@
+{
+  "id": "escargophone-marine",
+  "version": "1.0.0",
+  "nameFr": "Escargophone Marine",
+  "nameEn": "Marine Transponder Snail",
+  "descriptionFr": "Transmission radio analogique chaude avec boîtier miniature, saturation douce et grésillement vocal organique.",
+  "descriptionEn": "Warm analog radio transmission featuring a miniature transducer IR, gentle overdrive, and organic receiver crackle.",
+  "author": "VOXLAB",
+  "category": "radio",
+  "tags": [
+    "radio",
+    "rp",
+    "escargophone",
+    "marine",
+    "retro"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "eq_esc",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 420.0,
+      "highCutHz": 3100.0,
+      "midFreqHz": 1480.0,
+      "midGainDb": 5.5,
+      "resonance": 1.55
+    },
+    {
+      "id": "sat_esc",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.36,
+      "tone": 0.55,
+      "outputGainDb": -1.5
+    },
+    {
+      "id": "conv_esc",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "tiny_speaker",
+      "irFile": null,
+      "wet": 0.58
+    },
+    {
+      "id": "trig_esc",
+      "enabled": true,
+      "type": "vocal_trigger",
+      "mode": "den_den_static",
+      "thresholdDb": -38.0,
+      "releaseMs": 185.0,
+      "sfxGainDb": -14.0,
+      "startSfxFile": null,
+      "endSfxFile": null
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_static",
+      "label": "Grésillement",
+      "value": 0.52,
+      "targets": [
+        {
+          "nodeId": "trig_esc",
+          "param": "sfxGainDb",
+          "min": -28.0,
+          "max": -6.0
+        },
+        {
+          "nodeId": "sat_esc",
+          "param": "drive",
+          "min": 0.14,
+          "max": 0.7
+        }
+      ]
+    },
+    {
+      "id": "m_speaker",
+      "label": "Boîtier Escargophone",
+      "value": 0.58,
+      "targets": [
+        {
+          "nodeId": "conv_esc",
+          "param": "wet",
+          "min": 0.2,
+          "max": 0.9
+        },
+        {
+          "nodeId": "eq_esc",
+          "param": "midGainDb",
+          "min": 1.5,
+          "max": 10.0
+        }
+      ]
+    }
+  ]
+}

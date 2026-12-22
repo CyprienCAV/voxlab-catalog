@@ -1,0 +1,75 @@
+{
+  "id": "mousse-enfant",
+  "version": "1.0.0",
+  "nameFr": "Mousse / Enfant",
+  "nameEn": "Cabin Boy / Child",
+  "descriptionFr": "Tessiture jeune et vive via élévation naturelle du pitch et des formants Signalsmith avec clarté médium-aiguë.",
+  "descriptionEn": "Youthful, bright vocal scaling powered by natural Signalsmith pitch and formant elevation with crisp upper-mid presence.",
+  "author": "VOXLAB",
+  "category": "human",
+  "tags": [
+    "humain",
+    "jeune",
+    "mousse",
+    "personnage",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_youth",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": 4.5,
+      "formantSemitones": 4.2,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "eq_youth",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 160.0,
+      "highCutHz": 11500.0,
+      "midFreqHz": 2600.0,
+      "midGainDb": 3.0,
+      "resonance": 0.9
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_age",
+      "label": "Âge / Tessiture",
+      "value": 0.5,
+      "targets": [
+        {
+          "nodeId": "pf_youth",
+          "param": "pitchSemitones",
+          "min": 2.0,
+          "max": 7.5
+        },
+        {
+          "nodeId": "pf_youth",
+          "param": "formantSemitones",
+          "min": 2.0,
+          "max": 6.5
+        }
+      ]
+    },
+    {
+      "id": "m_brightness",
+      "label": "Clarté Juvénile",
+      "value": 0.45,
+      "targets": [
+        {
+          "nodeId": "eq_youth",
+          "param": "midGainDb",
+          "min": 0.0,
+          "max": 6.5
+        }
+      ]
+    }
+  ]
+}

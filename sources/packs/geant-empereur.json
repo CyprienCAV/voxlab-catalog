@@ -1,0 +1,99 @@
+{
+  "id": "geant-empereur",
+  "version": "1.0.0",
+  "nameFr": "Géant / Empereur",
+  "nameEn": "Giant / Emperor",
+  "descriptionFr": "Timbre colossal et impérial mêlant descente de formants profonde, sous-octave maîtrisée et acoustique de grande salle.",
+  "descriptionEn": "Monumental commanding timber combining deep formant weight, controlled sub-octave reinforcement, and grand hall acoustics.",
+  "author": "VOXLAB",
+  "category": "boss",
+  "tags": [
+    "boss",
+    "geant",
+    "empereur",
+    "titan",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_giant",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": -5.0,
+      "formantSemitones": -5.5,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "harm_giant",
+      "enabled": true,
+      "type": "harmonizer",
+      "voice1Semitones": -12.0,
+      "voice1Mix": 0.28,
+      "voice2Semitones": -7.0,
+      "voice2Mix": 0.12,
+      "dryMix": 0.95
+    },
+    {
+      "id": "eq_giant",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 105.0,
+      "highCutHz": 8200.0,
+      "midFreqHz": 2150.0,
+      "midGainDb": 3.2,
+      "resonance": 1.0
+    },
+    {
+      "id": "conv_giant",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "large_hall",
+      "irFile": null,
+      "wet": 0.22
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_stature",
+      "label": "Stature Colossale",
+      "value": 0.55,
+      "targets": [
+        {
+          "nodeId": "pf_giant",
+          "param": "pitchSemitones",
+          "min": -2.0,
+          "max": -8.5
+        },
+        {
+          "nodeId": "pf_giant",
+          "param": "formantSemitones",
+          "min": -2.5,
+          "max": -8.5
+        }
+      ]
+    },
+    {
+      "id": "m_presence",
+      "label": "Résonance Impériale",
+      "value": 0.4,
+      "targets": [
+        {
+          "nodeId": "conv_giant",
+          "param": "wet",
+          "min": 0.06,
+          "max": 0.48
+        },
+        {
+          "nodeId": "harm_giant",
+          "param": "voice1Mix",
+          "min": 0.08,
+          "max": 0.48
+        }
+      ]
+    }
+  ]
+}

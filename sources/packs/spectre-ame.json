@@ -1,0 +1,107 @@
+{
+  "id": "spectre-ame",
+  "version": "1.0.0",
+  "nameFr": "Spectre / Âme Errante",
+  "nameEn": "Wraith / Wandering Soul",
+  "descriptionFr": "Voix fantomatique éthérée mais lisible en vocal : formants creusés, chorus lent, écho discret et réverbération courte calibrée.",
+  "descriptionEn": "Ethereal yet legible ghostly voice combining hollow formant sculpting, slow chorus drift, tight echo, and calibrated short reverb.",
+  "author": "VOXLAB",
+  "category": "ambiance",
+  "tags": [
+    "ambiance",
+    "spectre",
+    "fantome",
+    "horreur",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_spec",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": 2.0,
+      "formantSemitones": -3.0,
+      "preserveFormants": true,
+      "mix": 0.92
+    },
+    {
+      "id": "eq_spec",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 180.0,
+      "highCutHz": 8500.0,
+      "midFreqHz": 2600.0,
+      "midGainDb": 3.0,
+      "resonance": 0.95
+    },
+    {
+      "id": "mod_spec",
+      "enabled": true,
+      "type": "modulation",
+      "mode": "chorus",
+      "rateHz": 0.75,
+      "depth": 0.58,
+      "mix": 0.42
+    },
+    {
+      "id": "echo_spec",
+      "enabled": true,
+      "type": "echo",
+      "delayMs": 240.0,
+      "feedback": 0.3,
+      "toneHz": 3400.0,
+      "mix": 0.22
+    },
+    {
+      "id": "rev_spec",
+      "enabled": true,
+      "type": "reverb",
+      "roomSize": 0.62,
+      "damping": 0.52,
+      "wet": 0.32
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_ethereal",
+      "label": "Présence Éthérée",
+      "value": 0.45,
+      "targets": [
+        {
+          "nodeId": "rev_spec",
+          "param": "wet",
+          "min": 0.12,
+          "max": 0.6
+        },
+        {
+          "nodeId": "echo_spec",
+          "param": "mix",
+          "min": 0.05,
+          "max": 0.42
+        }
+      ]
+    },
+    {
+      "id": "m_drift",
+      "label": "Flottement Spectral",
+      "value": 0.5,
+      "targets": [
+        {
+          "nodeId": "mod_spec",
+          "param": "depth",
+          "min": 0.25,
+          "max": 0.95
+        },
+        {
+          "nodeId": "pf_spec",
+          "param": "formantSemitones",
+          "min": -1.0,
+          "max": -5.5
+        }
+      ]
+    }
+  ]
+}

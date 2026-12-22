@@ -1,0 +1,128 @@
+{
+  "id": "entite-demoniaque",
+  "version": "1.0.0",
+  "nameFr": "Entité Démoniaque",
+  "nameEn": "Demonic Entity",
+  "descriptionFr": "Voix infernale grave à double harmonisation (-12/-5 st), modulateur en anneau sinusoïdal, coupe-bas clair et cathédrale maîtrisée.",
+  "descriptionEn": "Infernal boss voice layering dual sub-harmonization (-12/-5 st), sine ring modulation, clean low-cut, and tight cathedral convolution.",
+  "author": "VOXLAB",
+  "category": "boss",
+  "tags": [
+    "boss",
+    "demon",
+    "monstre",
+    "fantasy",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_demon",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": -6.0,
+      "formantSemitones": -3.8,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "harm_demon",
+      "enabled": true,
+      "type": "harmonizer",
+      "voice1Semitones": -12.0,
+      "voice1Mix": 0.36,
+      "voice2Semitones": -5.0,
+      "voice2Mix": 0.22,
+      "dryMix": 0.94
+    },
+    {
+      "id": "ring_demon",
+      "enabled": true,
+      "type": "ring_mod",
+      "freqHz": 42.0,
+      "waveform": "sine",
+      "mix": 0.12
+    },
+    {
+      "id": "sat_demon",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.24,
+      "tone": 0.45,
+      "outputGainDb": -1.0
+    },
+    {
+      "id": "eq_demon_clear",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 115.0,
+      "highCutHz": 7200.0,
+      "midFreqHz": 2350.0,
+      "midGainDb": 3.8,
+      "resonance": 1.05
+    },
+    {
+      "id": "conv_demon",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "large_hall",
+      "irFile": null,
+      "wet": 0.22
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_depth",
+      "label": "Profondeur Abyssale",
+      "value": 0.5,
+      "targets": [
+        {
+          "nodeId": "pf_demon",
+          "param": "pitchSemitones",
+          "min": -2.5,
+          "max": -10.0
+        },
+        {
+          "nodeId": "pf_demon",
+          "param": "formantSemitones",
+          "min": -1.5,
+          "max": -6.5
+        }
+      ]
+    },
+    {
+      "id": "m_choir",
+      "label": "Chœur Infernal",
+      "value": 0.45,
+      "targets": [
+        {
+          "nodeId": "harm_demon",
+          "param": "voice1Mix",
+          "min": 0.12,
+          "max": 0.68
+        },
+        {
+          "nodeId": "ring_demon",
+          "param": "mix",
+          "min": 0.0,
+          "max": 0.28
+        }
+      ]
+    },
+    {
+      "id": "m_cathedral",
+      "label": "Cathédrale",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "conv_demon",
+          "param": "wet",
+          "min": 0.06,
+          "max": 0.48
+        }
+      ]
+    }
+  ]
+}

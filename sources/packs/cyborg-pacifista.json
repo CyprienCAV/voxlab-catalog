@@ -1,0 +1,108 @@
+{
+  "id": "cyborg-pacifista",
+  "version": "1.0.0",
+  "nameFr": "Cyborg / Pacifista",
+  "nameEn": "Cyborg / Pacifista",
+  "descriptionFr": "Synthèse robotique nette par Vocoder 14 bandes, Bitcrusher numérique, présence médium-aiguë, casque sec et transition glitch 80 ms.",
+  "descriptionEn": "Crisp robotic synthesis driven by a 14-band Vocoder, digital Bitcrusher, upper-mid clarity, dry helmet acoustics, and 80 ms glitch transition.",
+  "author": "VOXLAB",
+  "category": "scifi",
+  "tags": [
+    "scifi",
+    "cyborg",
+    "robot",
+    "glitch",
+    "gaming"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "glitch_burst",
+  "nodes": [
+    {
+      "id": "voc_cyb",
+      "enabled": true,
+      "type": "vocoder",
+      "carrierHz": 112.0,
+      "mix": 0.8
+    },
+    {
+      "id": "crush_cyb",
+      "enabled": true,
+      "type": "bitcrusher",
+      "downsample": 2,
+      "bits": 10.5,
+      "mix": 0.34
+    },
+    {
+      "id": "eq_cyb",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 160.0,
+      "highCutHz": 6400.0,
+      "midFreqHz": 2450.0,
+      "midGainDb": 3.5,
+      "resonance": 1.15
+    },
+    {
+      "id": "conv_cyb",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "helmet",
+      "irFile": null,
+      "wet": 0.34
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_synth",
+      "label": "Synthèse Robot",
+      "value": 0.5,
+      "targets": [
+        {
+          "nodeId": "voc_cyb",
+          "param": "carrierHz",
+          "min": 72.0,
+          "max": 165.0
+        },
+        {
+          "nodeId": "voc_cyb",
+          "param": "mix",
+          "min": 0.45,
+          "max": 1.0
+        }
+      ]
+    },
+    {
+      "id": "m_glitch",
+      "label": "Glitch Numérique",
+      "value": 0.38,
+      "targets": [
+        {
+          "nodeId": "crush_cyb",
+          "param": "mix",
+          "min": 0.0,
+          "max": 0.72
+        },
+        {
+          "nodeId": "crush_cyb",
+          "param": "bits",
+          "min": 14.0,
+          "max": 5.5
+        }
+      ]
+    },
+    {
+      "id": "m_armor",
+      "label": "Blindage Casque",
+      "value": 0.4,
+      "targets": [
+        {
+          "nodeId": "conv_cyb",
+          "param": "wet",
+          "min": 0.1,
+          "max": 0.72
+        }
+      ]
+    }
+  ]
+}

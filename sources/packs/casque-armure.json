@@ -1,0 +1,99 @@
+{
+  "id": "casque-armure",
+  "version": "1.0.0",
+  "nameFr": "Casque / Armure",
+  "nameEn": "Helmet / Armor",
+  "descriptionFr": "Acoustique confinée de visière spatiale ou de heaume lourd avec résonance interne et léger micro radio intégré.",
+  "descriptionEn": "Confined visor or heavy armor cavity recreated with helmet impulse response and subtle internal intercom squelch.",
+  "author": "VOXLAB",
+  "category": "scifi",
+  "tags": [
+    "scifi",
+    "casque",
+    "armure",
+    "scene",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "eq_helm",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 190.0,
+      "highCutHz": 4600.0,
+      "midFreqHz": 820.0,
+      "midGainDb": 4.2,
+      "resonance": 1.7
+    },
+    {
+      "id": "conv_helm",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "helmet",
+      "irFile": null,
+      "wet": 0.68
+    },
+    {
+      "id": "sat_helm",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.16,
+      "tone": 0.45,
+      "outputGainDb": -0.5
+    },
+    {
+      "id": "trig_helm",
+      "enabled": true,
+      "type": "vocal_trigger",
+      "mode": "radio_squelch",
+      "thresholdDb": -40.0,
+      "releaseMs": 150.0,
+      "sfxGainDb": -20.0,
+      "startSfxFile": null,
+      "endSfxFile": null
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_visor",
+      "label": "Visière Fermée",
+      "value": 0.65,
+      "targets": [
+        {
+          "nodeId": "conv_helm",
+          "param": "wet",
+          "min": 0.25,
+          "max": 0.92
+        },
+        {
+          "nodeId": "eq_helm",
+          "param": "highCutHz",
+          "min": 6800.0,
+          "max": 2800.0
+        }
+      ]
+    },
+    {
+      "id": "m_intercom",
+      "label": "Comms Interne",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "trig_helm",
+          "param": "sfxGainDb",
+          "min": -34.0,
+          "max": -10.0
+        },
+        {
+          "nodeId": "sat_helm",
+          "param": "drive",
+          "min": 0.05,
+          "max": 0.48
+        }
+      ]
+    }
+  ]
+}

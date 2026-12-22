@@ -1,0 +1,97 @@
+{
+  "id": "megaphone-port",
+  "version": "1.0.0",
+  "nameFr": "Mégaphone de Port",
+  "nameEn": "Harbor Megaphone",
+  "descriptionFr": "Projection de porte-voix métallique par convolution IR, saturation médium énergique et court écho de quai.",
+  "descriptionEn": "Metallic bullhorn projection using megaphone convolution IR, punchy midrange overdrive, and crisp harbor slapback echo.",
+  "author": "VOXLAB",
+  "category": "radio",
+  "tags": [
+    "radio",
+    "megaphone",
+    "scene",
+    "annonce",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "eq_mega",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 480.0,
+      "highCutHz": 3600.0,
+      "midFreqHz": 1650.0,
+      "midGainDb": 8.5,
+      "resonance": 2.3
+    },
+    {
+      "id": "sat_mega",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.56,
+      "tone": 0.68,
+      "outputGainDb": -2.0
+    },
+    {
+      "id": "conv_mega",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "megaphone",
+      "irFile": null,
+      "wet": 0.72
+    },
+    {
+      "id": "echo_mega",
+      "enabled": true,
+      "type": "echo",
+      "delayMs": 185.0,
+      "feedback": 0.22,
+      "toneHz": 2800.0,
+      "mix": 0.2
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_horn",
+      "label": "Puissance Porte-Voix",
+      "value": 0.65,
+      "targets": [
+        {
+          "nodeId": "sat_mega",
+          "param": "drive",
+          "min": 0.25,
+          "max": 0.85
+        },
+        {
+          "nodeId": "conv_mega",
+          "param": "wet",
+          "min": 0.35,
+          "max": 0.95
+        }
+      ]
+    },
+    {
+      "id": "m_slapback",
+      "label": "Écho de Quai",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "echo_mega",
+          "param": "mix",
+          "min": 0.0,
+          "max": 0.52
+        },
+        {
+          "nodeId": "echo_mega",
+          "param": "delayMs",
+          "min": 110.0,
+          "max": 320.0
+        }
+      ]
+    }
+  ]
+}
