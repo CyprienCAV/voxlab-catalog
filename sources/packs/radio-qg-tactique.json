@@ -1,0 +1,99 @@
+{
+  "id": "radio-qg-tactique",
+  "version": "1.0.0",
+  "nameFr": "Radio QG Tactique",
+  "nameEn": "Tactical HQ Radio",
+  "descriptionFr": "Communication VHF militaire bande étroite avec squelch d'ouverture/fermeture net et légère granulation numérique.",
+  "descriptionEn": "Narrowband military VHF comms with crisp push-to-talk squelch bursts and subtle digital grit.",
+  "author": "VOXLAB",
+  "category": "radio",
+  "tags": [
+    "radio",
+    "milsim",
+    "tactique",
+    "squad",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "eq_hq",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 520.0,
+      "highCutHz": 2750.0,
+      "midFreqHz": 1820.0,
+      "midGainDb": 7.0,
+      "resonance": 2.1
+    },
+    {
+      "id": "sat_hq",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.48,
+      "tone": 0.72,
+      "outputGainDb": -2.0
+    },
+    {
+      "id": "crush_hq",
+      "enabled": true,
+      "type": "bitcrusher",
+      "downsample": 2,
+      "bits": 11.0,
+      "mix": 0.18
+    },
+    {
+      "id": "trig_hq",
+      "enabled": true,
+      "type": "vocal_trigger",
+      "mode": "radio_squelch",
+      "thresholdDb": -36.0,
+      "releaseMs": 140.0,
+      "sfxGainDb": -13.0,
+      "startSfxFile": null,
+      "endSfxFile": null
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_squelch",
+      "label": "Squelch VHF",
+      "value": 0.55,
+      "targets": [
+        {
+          "nodeId": "trig_hq",
+          "param": "sfxGainDb",
+          "min": -26.0,
+          "max": -6.0
+        },
+        {
+          "nodeId": "trig_hq",
+          "param": "releaseMs",
+          "min": 90.0,
+          "max": 280.0
+        }
+      ]
+    },
+    {
+      "id": "m_interference",
+      "label": "Interférence Signal",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "sat_hq",
+          "param": "drive",
+          "min": 0.22,
+          "max": 0.78
+        },
+        {
+          "nodeId": "crush_hq",
+          "param": "mix",
+          "min": 0.0,
+          "max": 0.48
+        }
+      ]
+    }
+  ]
+}

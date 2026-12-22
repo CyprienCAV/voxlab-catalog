@@ -1,0 +1,97 @@
+{
+  "id": "caverne-cachot",
+  "version": "1.0.0",
+  "nameFr": "Caverne / Cachot",
+  "nameEn": "Cavern / Dungeon",
+  "descriptionFr": "Acoustique souterraine minérale calibrée pour rester lisible en vocal : convolution de grotte sèche, réflexions courtes et bas propre.",
+  "descriptionEn": "Subterranean stone acoustics tuned for voice chat clarity: controlled cave convolution IR, damped short reflections, and tight low-end.",
+  "author": "VOXLAB",
+  "category": "ambiance",
+  "tags": [
+    "ambiance",
+    "caverne",
+    "donjon",
+    "cachot",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "eq_cave",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 140.0,
+      "highCutHz": 7800.0,
+      "midFreqHz": 2200.0,
+      "midGainDb": 2.5,
+      "resonance": 0.95
+    },
+    {
+      "id": "conv_cave",
+      "enabled": true,
+      "type": "convolver",
+      "irPreset": "cave",
+      "irFile": null,
+      "wet": 0.4
+    },
+    {
+      "id": "echo_cave",
+      "enabled": true,
+      "type": "echo",
+      "delayMs": 280.0,
+      "feedback": 0.24,
+      "toneHz": 2800.0,
+      "mix": 0.18
+    },
+    {
+      "id": "rev_cave",
+      "enabled": true,
+      "type": "reverb",
+      "roomSize": 0.6,
+      "damping": 0.58,
+      "wet": 0.24
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_depth",
+      "label": "Profondeur Rocheuse",
+      "value": 0.48,
+      "targets": [
+        {
+          "nodeId": "conv_cave",
+          "param": "wet",
+          "min": 0.16,
+          "max": 0.72
+        },
+        {
+          "nodeId": "rev_cave",
+          "param": "wet",
+          "min": 0.08,
+          "max": 0.52
+        }
+      ]
+    },
+    {
+      "id": "m_echo",
+      "label": "Écho Souterrain",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "echo_cave",
+          "param": "mix",
+          "min": 0.04,
+          "max": 0.42
+        },
+        {
+          "nodeId": "echo_cave",
+          "param": "feedback",
+          "min": 0.1,
+          "max": 0.48
+        }
+      ]
+    }
+  ]
+}

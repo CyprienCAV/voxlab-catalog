@@ -1,0 +1,198 @@
+name: Publish VOXLAB Catalog
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag for downloadUrl and GitHub Release (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+        type: string
+      publish_release:
+        description: 'Publish GitHub Release assets and update catalog.json on main'
+        required: false
+        default: true
+        type: boolean
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: publish-catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-validate:
+    name: Build & Validate .voxpack Catalog
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release_tag: ${{ steps.resolve_tag.outputs.tag }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Resolve target release tag
+        id: resolve_tag
+        shell: bash
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${{ inputs.release_tag }}" ]; then
+            TAG="${{ inputs.release_tag }}"
+          else
+            TAG="$(python3 -c 'import json; print(json.load(open("sources/catalog-config.json"))["defaultReleaseTag"])')"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9.]+)?$ ]]; then
+            echo "Invalid release tag format: $TAG (expected vX.Y.Z)" >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Resolved release tag: ${TAG}"
+
+      - name: Generate deterministic .voxpack archives and catalog.json
+        shell: bash
+        run: |
+          python3 scripts/build_catalog.py build \
+            --sources sources \
+            --output dist \
+            --catalog-out dist/catalog.json \
+            --release-tag "${{ steps.resolve_tag.outputs.tag }}"
+
+      - name: Verify schema, exact sizeBytes, SHA-256, ZIP security and VoxCode
+        shell: bash
+        run: |
+          EXTRA_ARGS=()
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            EXTRA_ARGS=(--compare-catalog catalog.json)
+          fi
+          python3 scripts/build_catalog.py verify \
+            --sources sources \
+            --output dist \
+            --catalog dist/catalog.json \
+            --expected-tag "${{ steps.resolve_tag.outputs.tag }}" \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Verify exact pack count (15+ launch packs)
+        shell: bash
+        run: |
+          COUNT="$(find dist/packs -maxdepth 1 -name '*.voxpack' | wc -l | tr -d ' ')"
+          echo "Verified .voxpack count: ${COUNT}"
+          if [ "${COUNT}" -lt 15 ]; then
+            echo "Expected at least 15 .voxpack archives, got ${COUNT}" >&2
+            exit 1
+          fi
+
+      - name: Upload verified catalog artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxlab-catalog-${{ steps.resolve_tag.outputs.tag }}
+          path: |
+            dist/packs/*.voxpack
+            dist/SHA256SUMS.txt
+            dist/catalog.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release & Sync catalog.json
+    needs: build-and-validate
+    if: >-
+      github.ref_type == 'tag' ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download verified catalog artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: voxlab-catalog-${{ needs.build-and-validate.outputs.release_tag }}
+          path: dist
+
+      - name: Re-verify archives & SHA-256 before release publication
+        shell: bash
+        run: |
+          python3 scripts/build_catalog.py verify \
+            --sources sources \
+            --output dist \
+            --catalog dist/catalog.json \
+            --expected-tag "${{ needs.build-and-validate.outputs.release_tag }}"
+
+      - name: Publish GitHub Release with .voxpack assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build-and-validate.outputs.release_tag }}
+          target_commitish: main
+          name: VOXLAB Catalog ${{ needs.build-and-validate.outputs.release_tag }}
+          body: |
+            Official on-demand `.voxpack` launch catalog for **VOXLAB** (`CyprienCAV/voxlab`), calibrated for Garry's Mod RP.
+
+            - 15 ultra-light DSP voice packs (`<= 10 MiB`, `<= 12` DSP nodes, zero path traversal)
+            - Verified SHA-256 checksums included in `SHA256SUMS.txt` and `catalog.json`
+            - Live index consumed by VOXLAB: `https://raw.githubusercontent.com/CyprienCAV/voxlab-catalog/main/catalog.json`
+          files: |
+            dist/packs/*.voxpack
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+
+      - name: Update catalog.json at root of main if changed
+        shell: bash
+        run: |
+          TAG="${{ needs.build-and-validate.outputs.release_tag }}"
+          cp dist/catalog.json ./catalog.json
+
+          python3 scripts/build_catalog.py verify \
+            --sources sources \
+            --output dist \
+            --catalog catalog.json \
+            --expected-tag "${TAG}"
+
+          if git diff --quiet catalog.json; then
+            echo "catalog.json on main is already up to date for ${TAG}."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json
+            git commit -m "chore(catalog): publish catalog.json for ${TAG}"
+            git push origin HEAD:main
+          fi
+
+      - name: Write publication summary
+        shell: bash
+        run: |
+          TAG="${{ needs.build-and-validate.outputs.release_tag }}"
+          {
+            echo "### VOXLAB Catalog Published (${TAG})"
+            echo ""
+            echo "- **Live catalog index**: \`https://raw.githubusercontent.com/CyprienCAV/voxlab-catalog/main/catalog.json\`"
+            echo "- **Release assets**: \`https://github.com/CyprienCAV/voxlab-catalog/releases/tag/${TAG}\`"
+            echo ""
+            echo "| Pack | SHA-256 |"
+            echo "| :--- | :--- |"
+            while read -r hash fname; do
+              echo "| \`${fname}\` | \`${hash}\` |"
+            done < dist/SHA256SUMS.txt
+          } >> "$GITHUB_STEP_SUMMARY"

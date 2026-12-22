@@ -1,0 +1,7 @@
+# Build artifacts (.voxpack archives are published as GitHub Release assets, not tracked in Git)
+dist/
+*.voxpack
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

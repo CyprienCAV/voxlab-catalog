@@ -1,0 +1,106 @@
+{
+  "id": "hologramme-glitche",
+  "version": "1.0.0",
+  "nameFr": "Hologramme Glitché",
+  "nameEn": "Glitched Hologram",
+  "descriptionFr": "Transmission holographique instable combinant quantification monotone subtile, bitcrusher, flanger rapide et écho court.",
+  "descriptionEn": "Unstable holographic broadcast blending subtle monotone pitch quantization, bitcrusher artifacts, fast flanger, and tight digital echo.",
+  "author": "VOXLAB",
+  "category": "scifi",
+  "tags": [
+    "scifi",
+    "hologramme",
+    "glitch",
+    "cyber",
+    "gaming"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "glitch_burst",
+  "nodes": [
+    {
+      "id": "eq_holo",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 360.0,
+      "highCutHz": 5400.0,
+      "midFreqHz": 2200.0,
+      "midGainDb": 4.5,
+      "resonance": 1.6
+    },
+    {
+      "id": "quant_holo",
+      "enabled": true,
+      "type": "pitch_quantizer",
+      "scale": "monotone",
+      "rootNote": 2,
+      "strength": 0.35
+    },
+    {
+      "id": "crush_holo",
+      "enabled": true,
+      "type": "bitcrusher",
+      "downsample": 3,
+      "bits": 8.5,
+      "mix": 0.44
+    },
+    {
+      "id": "mod_holo",
+      "enabled": true,
+      "type": "modulation",
+      "mode": "flanger",
+      "rateHz": 3.6,
+      "depth": 0.55,
+      "mix": 0.36
+    },
+    {
+      "id": "echo_holo",
+      "enabled": true,
+      "type": "echo",
+      "delayMs": 95.0,
+      "feedback": 0.34,
+      "toneHz": 4800.0,
+      "mix": 0.24
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_instability",
+      "label": "Instabilité Signal",
+      "value": 0.52,
+      "targets": [
+        {
+          "nodeId": "crush_holo",
+          "param": "mix",
+          "min": 0.12,
+          "max": 0.8
+        },
+        {
+          "nodeId": "crush_holo",
+          "param": "downsample",
+          "min": 1.0,
+          "max": 6.0
+        }
+      ]
+    },
+    {
+      "id": "m_holo_mod",
+      "label": "Modulation Holo",
+      "value": 0.48,
+      "targets": [
+        {
+          "nodeId": "mod_holo",
+          "param": "mix",
+          "min": 0.1,
+          "max": 0.72
+        },
+        {
+          "nodeId": "quant_holo",
+          "param": "strength",
+          "min": 0.0,
+          "max": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "narrateur-event",
+  "version": "1.0.0",
+  "nameFr": "Narrateur Événement",
+  "nameEn": "Event Narrator",
+  "descriptionFr": "Chaleur broadcast de studio taillée pour l'animation RP : coupe-bas propre, saturation harmonique subtile et salle discrète.",
+  "descriptionEn": "Warm studio broadcast polish tailored for RP game masters: tight low-end, subtle harmonic glow, and discreet room depth.",
+  "author": "VOXLAB",
+  "category": "human",
+  "tags": [
+    "humain",
+    "narrateur",
+    "mj",
+    "broadcast",
+    "animation"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_narr",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": -1.0,
+      "formantSemitones": -1.2,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "eq_narr",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 100.0,
+      "highCutHz": 12500.0,
+      "midFreqHz": 240.0,
+      "midGainDb": 2.8,
+      "resonance": 0.8
+    },
+    {
+      "id": "sat_narr",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.14,
+      "tone": 0.58,
+      "outputGainDb": 0.5
+    },
+    {
+      "id": "rev_narr",
+      "enabled": true,
+      "type": "reverb",
+      "roomSize": 0.28,
+      "damping": 0.68,
+      "wet": 0.09
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_warmth",
+      "label": "Chaleur Broadcast",
+      "value": 0.48,
+      "targets": [
+        {
+          "nodeId": "eq_narr",
+          "param": "midGainDb",
+          "min": 1.0,
+          "max": 7.0
+        },
+        {
+          "nodeId": "sat_narr",
+          "param": "drive",
+          "min": 0.04,
+          "max": 0.32
+        }
+      ]
+    },
+    {
+      "id": "m_room",
+      "label": "Salle de Narration",
+      "value": 0.35,
+      "targets": [
+        {
+          "nodeId": "rev_narr",
+          "param": "wet",
+          "min": 0.0,
+          "max": 0.38
+        },
+        {
+          "nodeId": "rev_narr",
+          "param": "roomSize",
+          "min": 0.2,
+          "max": 0.65
+        }
+      ]
+    }
+  ]
+}

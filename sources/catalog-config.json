@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "repoSlug": "CyprienCAV/voxlab-catalog",
+  "defaultReleaseTag": "v1.0.0",
+  "updatedAt": "2026-12-22T00:00:00Z",
+  "packOrder": [
+    "escargophone-marine",
+    "radio-qg-tactique",
+    "geant-empereur",
+    "entite-demoniaque",
+    "cyborg-pacifista",
+    "spectre-ame",
+    "vieux-sage",
+    "mousse-enfant",
+    "voix-feminine-dsp",
+    "megaphone-port",
+    "casque-armure",
+    "creature-abyssale",
+    "caverne-cachot",
+    "narrateur-event",
+    "hologramme-glitche"
+  ]
+}

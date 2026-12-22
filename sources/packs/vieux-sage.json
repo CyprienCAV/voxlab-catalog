@@ -1,0 +1,98 @@
+{
+  "id": "vieux-sage",
+  "version": "1.0.0",
+  "nameFr": "Vieux Sage",
+  "nameEn": "Old Sage",
+  "descriptionFr": "Patine vocale posée et chaleureuse obtenue par abaissement subtil des formants, grain doux et léger trémolo naturel.",
+  "descriptionEn": "Weathered, calm vocal character crafted through subtle formant patina, warm saturation, and gentle natural vibrato.",
+  "author": "VOXLAB",
+  "category": "human",
+  "tags": [
+    "humain",
+    "sage",
+    "personnage",
+    "narratif",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_sage",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": -1.8,
+      "formantSemitones": -2.4,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "eq_sage",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 110.0,
+      "highCutHz": 7200.0,
+      "midFreqHz": 520.0,
+      "midGainDb": 3.2,
+      "resonance": 1.1
+    },
+    {
+      "id": "sat_sage",
+      "enabled": true,
+      "type": "saturation",
+      "drive": 0.22,
+      "tone": 0.4,
+      "outputGainDb": -0.5
+    },
+    {
+      "id": "mod_sage",
+      "enabled": true,
+      "type": "modulation",
+      "mode": "tremolo",
+      "rateHz": 5.4,
+      "depth": 0.16,
+      "mix": 0.3
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_patina",
+      "label": "Patine Vocale",
+      "value": 0.48,
+      "targets": [
+        {
+          "nodeId": "pf_sage",
+          "param": "formantSemitones",
+          "min": -1.0,
+          "max": -4.2
+        },
+        {
+          "nodeId": "sat_sage",
+          "param": "drive",
+          "min": 0.08,
+          "max": 0.42
+        }
+      ]
+    },
+    {
+      "id": "m_tremor",
+      "label": "Chevrotement",
+      "value": 0.32,
+      "targets": [
+        {
+          "nodeId": "mod_sage",
+          "param": "depth",
+          "min": 0.0,
+          "max": 0.42
+        },
+        {
+          "nodeId": "mod_sage",
+          "param": "mix",
+          "min": 0.0,
+          "max": 0.65
+        }
+      ]
+    }
+  ]
+}

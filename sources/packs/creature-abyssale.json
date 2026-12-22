@@ -1,0 +1,115 @@
+{
+  "id": "creature-abyssale",
+  "version": "1.0.0",
+  "nameFr": "Créature Abyssale",
+  "nameEn": "Abyssal Creature",
+  "descriptionFr": "Monstre marin profond associant forte chute de pitch/formants, ring modulator triangulaire, flanger lent et résonance submergée.",
+  "descriptionEn": "Deep-sea leviathan combining heavy pitch/formant drop, triangle ring modulation, slow flanger sweep, and submerged reverb.",
+  "author": "VOXLAB",
+  "category": "boss",
+  "tags": [
+    "boss",
+    "monstre",
+    "abysse",
+    "creature",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_abyss",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": -7.0,
+      "formantSemitones": -5.5,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "ring_abyss",
+      "enabled": true,
+      "type": "ring_mod",
+      "freqHz": 32.0,
+      "waveform": "triangle",
+      "mix": 0.22
+    },
+    {
+      "id": "mod_abyss",
+      "enabled": true,
+      "type": "modulation",
+      "mode": "flanger",
+      "rateHz": 0.48,
+      "depth": 0.62,
+      "mix": 0.36
+    },
+    {
+      "id": "eq_abyss",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 120.0,
+      "highCutHz": 6800.0,
+      "midFreqHz": 2100.0,
+      "midGainDb": 3.5,
+      "resonance": 1.05
+    },
+    {
+      "id": "echo_abyss",
+      "enabled": true,
+      "type": "echo",
+      "delayMs": 220.0,
+      "feedback": 0.28,
+      "toneHz": 2200.0,
+      "mix": 0.2
+    },
+    {
+      "id": "rev_abyss",
+      "enabled": true,
+      "type": "reverb",
+      "roomSize": 0.58,
+      "damping": 0.62,
+      "wet": 0.24
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_mass",
+      "label": "Masse Abyssale",
+      "value": 0.55,
+      "targets": [
+        {
+          "nodeId": "pf_abyss",
+          "param": "pitchSemitones",
+          "min": -3.5,
+          "max": -10.5
+        },
+        {
+          "nodeId": "pf_abyss",
+          "param": "formantSemitones",
+          "min": -2.5,
+          "max": -8.0
+        }
+      ]
+    },
+    {
+      "id": "m_submerged",
+      "label": "Ondulation Sous-Marine",
+      "value": 0.45,
+      "targets": [
+        {
+          "nodeId": "mod_abyss",
+          "param": "mix",
+          "min": 0.12,
+          "max": 0.68
+        },
+        {
+          "nodeId": "ring_abyss",
+          "param": "mix",
+          "min": 0.06,
+          "max": 0.42
+        }
+      ]
+    }
+  ]
+}

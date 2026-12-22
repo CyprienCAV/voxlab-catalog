@@ -1,0 +1,96 @@
+{
+  "id": "voix-feminine-dsp",
+  "version": "1.0.0",
+  "nameFr": "Voix Féminine DSP",
+  "nameEn": "Feminine DSP Voice",
+  "descriptionFr": "Transposition spectrale équilibrée par Signalsmith Stretch avec réglages séparés de hauteur, formants et air studio.",
+  "descriptionEn": "Balanced spectral transposition with Signalsmith Stretch exposing independent pitch, formant timbre, and airy presence controls.",
+  "author": "VOXLAB",
+  "category": "human",
+  "tags": [
+    "humain",
+    "feminin",
+    "formants",
+    "studio",
+    "rp"
+  ],
+  "performanceTier": "ultra-light",
+  "requiresGpu": false,
+  "transitionMode": "crossfade",
+  "nodes": [
+    {
+      "id": "pf_fem",
+      "enabled": true,
+      "type": "pitch_formant",
+      "pitchSemitones": 4.2,
+      "formantSemitones": 3.6,
+      "preserveFormants": true,
+      "mix": 1.0
+    },
+    {
+      "id": "eq_fem",
+      "enabled": true,
+      "type": "eq_bandpass",
+      "lowCutHz": 145.0,
+      "highCutHz": 13500.0,
+      "midFreqHz": 3100.0,
+      "midGainDb": 2.8,
+      "resonance": 0.85
+    },
+    {
+      "id": "rev_fem",
+      "enabled": true,
+      "type": "reverb",
+      "roomSize": 0.22,
+      "damping": 0.65,
+      "wet": 0.08
+    }
+  ],
+  "macros": [
+    {
+      "id": "m_pitch",
+      "label": "Hauteur",
+      "value": 0.45,
+      "targets": [
+        {
+          "nodeId": "pf_fem",
+          "param": "pitchSemitones",
+          "min": 1.5,
+          "max": 7.5
+        }
+      ]
+    },
+    {
+      "id": "m_formants",
+      "label": "Timbre Formants",
+      "value": 0.47,
+      "targets": [
+        {
+          "nodeId": "pf_fem",
+          "param": "formantSemitones",
+          "min": 1.5,
+          "max": 6.0
+        }
+      ]
+    },
+    {
+      "id": "m_air",
+      "label": "Air / Présence",
+      "value": 0.4,
+      "targets": [
+        {
+          "nodeId": "eq_fem",
+          "param": "midGainDb",
+          "min": 0.0,
+          "max": 6.0
+        },
+        {
+          "nodeId": "rev_fem",
+          "param": "wet",
+          "min": 0.0,
+          "max": 0.22
+        }
+      ]
+    }
+  ]
+}
